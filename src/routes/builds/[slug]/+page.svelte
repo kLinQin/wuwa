@@ -4,9 +4,9 @@
   import BuildView from '../../../lib/components/BuildView.svelte';
   import TeamList from '../../../lib/components/TeamList.svelte';
   import ChartView from '../../../lib/components/ChartView.svelte';
-  import Tabs from '../../../lib/components/Tabs.svelte';
   import BottomSheet from '../../../lib/components/BottomSheet.svelte';
   import DetailHeader from '../../../lib/components/DetailHeader.svelte';
+  import TocDropdown from '../../../lib/components/TocDropdown.svelte';
 
   let props: PageProps = $props();
   const item = $derived(props.data.item);
@@ -16,16 +16,8 @@
   const teamsMap = $derived(props.data.teamsMap || {});
   const rolesMap = $derived(props.data.rolesMap || {});
   const sonatasMap = $derived(props.data.sonatasMap || {});
-  let activeTab = $state('overview');
   let isTeamNoteOpen = $state(false);
   let currentTeamNote = $state('');
-
-  const tabList = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'teams', label: 'Teams' },
-    { id: 'stats', label: 'Stats' },
-    { id: 'lore', label: 'Changelog' }
-  ];
 
   const elementNames: Record<number, string> = { 1: 'Glacio', 2: 'Fusion', 3: 'Electro', 4: 'Aero', 5: 'Spectro', 6: 'Havoc' };
   const weaponNames: Record<number, string> = { 1: 'Broadblade', 2: 'Sword', 3: 'Pistol', 4: 'Gauntlet', 5: 'Rectifier' };
@@ -54,19 +46,14 @@
     ]}
   />
 
-  <Tabs tabs={tabList} activeTab={activeTab} onchange={(id) => activeTab = id} />
+  <TocDropdown selector=".detail-page" />
 
-  {#if activeTab === 'overview'}
     {#if item.recommendedStats || item.build}
-      <DataSection title="Build Guide">
-        <BuildView stats={item.recommendedStats} build={item.build} echoes={echoesIndex} sonatas={sonatasList} weapons={weaponsList} />
-      </DataSection>
+      <BuildView stats={item.recommendedStats} build={item.build} echoes={echoesIndex} sonatas={sonatasList} weapons={weaponsList} />
     {/if}
-  {/if}
 
-  {#if activeTab === 'teams'}
     {#if resolvedTeams.length > 0}
-      <DataSection title="Recommended Teams">
+      <DataSection title="Recommended Teams" id="recommended-teams" level={1}>
         {#snippet actions()}
           {#if item.build?.teamNote}
             <button
@@ -78,19 +65,15 @@
         <TeamList teams={resolvedTeams} />
       </DataSection>
     {/if}
-  {/if}
 
-  {#if activeTab === 'stats'}
     {#if item.analysisCharts}
-      <DataSection title="Analysis & Stats">
+      <DataSection title="Analysis & Stats" id="analysis-stats" level={1}>
         <ChartView charts={item.analysisCharts} />
       </DataSection>
     {/if}
-  {/if}
 
-  {#if activeTab === 'lore'}
     {#if item.changelog && item.changelog.length > 0}
-      <DataSection title="Changelog">
+      <DataSection title="Changelog" id="changelog">
         <ul class="changelog-list">
           {#each item.changelog as log}
             <li>
@@ -102,7 +85,6 @@
         </ul>
       </DataSection>
     {/if}
-  {/if}
 </div>
 
 <BottomSheet bind:open={isTeamNoteOpen} title="Team Note">

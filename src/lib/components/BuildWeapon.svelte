@@ -26,12 +26,6 @@
 </script>
 
 <div class="section">
-  <div class="section-head">
-    <h3>Weapon</h3>
-    {#if build?.weaponNote}
-      <button class="raised small-btn" onclick={onnote}>ℹ Note</button>
-    {/if}
-  </div>
 
   <div class="weapon-grid">
     <div class="weapon-best">
@@ -119,5 +113,13 @@
 
   .weapon-list .rank-text { font-size: var(--fs-xs); color: var(--text-secondary); margin-left: 4px; }
 
+
+  .section {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
 
 </style>

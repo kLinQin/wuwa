@@ -1,10 +1,12 @@
 <script lang="ts">
   import DataTable from '#lib/components/DataTable.svelte';
-  import Tabs from '#lib/components/Tabs.svelte';
 
   let { build, echoes = [], sonatas = [], onnote }: { build: any; echoes?: any[]; sonatas?: any[]; onnote?: () => void } = $props();
 
-  let activeEchoSet = $state('0');
+  function toSlug(s: string) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'set';
+  }
+
   let sonataIndex = $state(0);
   let echoIndex = $state(0);
 
@@ -21,13 +23,6 @@
   function prevSonata() {
     sonataIndex = Math.max(sonataIndex - 1, 0);
   }
-
-  const echoTabs = $derived(
-    build?.echoDetails?.sets?.map((set: any, i: number) => ({
-      id: i.toString(),
-      label: set.label || 'Set ' + (i + 1)
-    })) || []
-  );
 
   function getEchoBySlug(ref: string | number) {
     if (ref == null || ref === '') return null;
@@ -71,19 +66,10 @@
 </script>
 
 <div class="section">
-  <div class="section-head">
-    <h3>Echo Setup</h3>
-    {#if build?.echoDetails?.note}
-      <button class="raised small-btn" onclick={onnote}>ℹ Note</button>
-    {/if}
-  </div>
 
   {#if build?.echoDetails?.sets?.length > 0}
-    <Tabs tabs={echoTabs} activeTab={activeEchoSet} onchange={(id) => activeEchoSet = id} />
-
-    {@const activeSet = build.echoDetails.sets[parseInt(activeEchoSet)]}
-
-    {#if activeSet}
+    {#each build.echoDetails.sets as activeSet, si}
+      <h2 id={toSlug(activeSet.label || 'Set ' + (si + 1))}>{activeSet.label || 'Set ' + (si + 1)}</h2>
       <div class="echo-card">
         <div class="echo-top-grid">
           <div class="echo-img-box">
@@ -159,7 +145,7 @@
           </div>
         </div>
       </div>
-    {/if}
+    {/each}
   {/if}
 </div>
 
@@ -236,7 +222,7 @@
 
   .echo-bottom-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: var(--sp-3);
     padding-top: 4px;
     font-size: var(--fs-sm);
@@ -250,4 +236,19 @@
   }
 
 
+  .section {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
+  .section h2 {
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
+    margin: 0;
+    color: var(--text-body);
+    border-left: 4px solid var(--accent);
+    padding-left: var(--sp-2);
+    font-size: var(--fs-lg);
+  }
 </style>

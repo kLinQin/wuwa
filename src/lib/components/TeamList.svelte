@@ -1,25 +1,6 @@
 <script lang="ts">
   let { teams }: { teams: any[] } = $props();
 
-  let page = $state(0);
-  let viewportSize = $state(3);
-
-  $effect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      if (w >= 768) viewportSize = 2;
-      else viewportSize = 1;
-    };
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  });
-
-  const totalPages = $derived(Math.max(1, Math.ceil(teams.length / viewportSize)));
-  const visibleTeams = $derived(teams.slice(page * viewportSize, (page + 1) * viewportSize));
-  function prev() { page = Math.max(0, page - 1); }
-  function next() { page = Math.min(totalPages - 1, page + 1); }
-
   function getCharSlug(name: string) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   }
@@ -31,11 +12,11 @@
 </script>
 
 <div class="team-wrapper">
-  <div class="team-container" style="grid-template-columns: repeat({viewportSize}, 1fr);">
-    {#each visibleTeams as t}
+  <div class="team-container">
+    {#each teams as t}
       <div class="team-card surface">
         <div class="team-header">
-          <h4>{t.name}</h4>
+          <h2 id={getCharSlug(t.name)}>{t.name}</h2>
         </div>
 
         <div class="slots">
@@ -67,14 +48,6 @@
       </div>
     {/each}
   </div>
-
-  {#if totalPages > 1}
-    <div class="echo-nav">
-      <button class="raised" onclick={prev} disabled={page === 0} aria-label="Prev"><svg width="16" height="16" style="display:inline-block;vertical-align:middle"><use href="#arrow-left" /></svg></button>
-      <span class="page-info">{page + 1} / {totalPages}</span>
-      <button class="raised" onclick={next} disabled={page >= totalPages - 1} aria-label="Next"><svg width="16" height="16" style="display:inline-block;vertical-align:middle"><use href="#arrow-right" /></svg></button>
-    </div>
-  {/if}
 </div>
 
 <style>
@@ -96,7 +69,8 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: var(--sp-2);
   }
-  .team-header h4 {
+  .team-header h2 {
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
     margin: 0;
     font-size: var(--fs-md);
     color: var(--accent);
@@ -104,14 +78,16 @@
   }
 
   .slots {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--sp-3);
+    align-items: start;
   }
 
   .slot {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--sp-1);
   }
   .slot-label {
@@ -122,7 +98,7 @@
     letter-spacing: 0.05em;
   }
 
-  .chars { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .chars { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
 
   .char-link {
     display: flex;
@@ -179,6 +155,4 @@
     font-weight: var(--fw-medium);
   }
 
-  .echo-nav { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
-  .page-info { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-secondary); }
 </style>

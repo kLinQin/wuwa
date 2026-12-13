@@ -3,10 +3,6 @@
   let { stats }: { stats: any } = $props();
 </script>
 
-<div class="section">
-  <div class="section-head">
-    <h3>Recommended Stats</h3>
-  </div>
 <DataTable title="Stat Priority">
     {#each Object.entries(stats) as [k, v]}
       <tr>
@@ -15,5 +11,3 @@
       </tr>
     {/each}
   </DataTable>
-    
-</div>

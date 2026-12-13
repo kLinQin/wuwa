@@ -10,6 +10,10 @@
   let isDetailOpen = $state(false);
   let selectedData = $state<any>(null);
 
+  function toSlug(s: string) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'chart';
+  }
+
   function handleTap(item: any) {
     selectedData = item;
     isDetailOpen = true;
@@ -19,7 +23,7 @@
 <div class="chart-list">
   {#each charts as c}
     <div class="chart-card surface">
-      <h4>{c.title}</h4>
+      <h2 id={toSlug(c.title)}>{c.title}</h2>
 
       {#if c.chartType === 'radar'}
         <ChartRadar data={c.data} />
@@ -72,7 +76,8 @@
     gap: var(--sp-3);
     transition: border-color 0.15s;
   }
-  .chart-card h4 {
+  .chart-card h2 {
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
     margin: 0;
     font-size: var(--fs-md);
     color: var(--accent);

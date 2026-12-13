@@ -176,7 +176,7 @@
     max-width: var(--max-content);
     margin: 0 auto;
     padding: var(--content-pad);
-    padding-bottom: calc(var(--nav-h) - 20px); 
+    padding-bottom: calc(var(--nav-h) + var(--content-pad) + env(safe-area-inset-bottom)); 
   }
   main::-webkit-scrollbar { display: none; }
   .content { max-width: var(--max-content); margin: 0 auto; }

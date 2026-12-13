@@ -5,12 +5,6 @@
 
 {#if build?.talentPriority}
   <div class="section">
-    <div class="section-head">
-      <h3>Talent Priority</h3>
-      {#if build?.talentPriority?.note}
-        <button class="raised small-btn" onclick={onnote}>ℹ Note</button>
-      {/if}
-    </div>
 <DataTable title="Priority List">
           {#each build.talentPriority.priority as p, i}
             <tr>
@@ -24,7 +18,12 @@
 {/if}
 
 <style>
-
-
+  .section {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
+  }
 
 </style>

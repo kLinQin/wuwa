@@ -4,6 +4,7 @@
   import BuildWeapon from '#lib/components/BuildWeapon.svelte';
   import BuildTalent from '#lib/components/BuildTalent.svelte';
   import BuildRotation from '#lib/components/BuildRotation.svelte';
+  import DataSection from '#lib/components/DataSection.svelte';
   import BottomSheet from '#lib/components/BottomSheet.svelte';
 
   let { stats, build, echoes = [], sonatas = [], weapons = [] }: { stats?: any; build?: any; echoes?: any[]; sonatas?: any[]; weapons?: any[] } = $props();
@@ -14,40 +15,49 @@
 </script>
 
 <div class="build-view">
-  {#if stats || build}
-    <div class="row">
-      <div class="col">
-        {#if stats}
-          <BuildStats {stats} />
+  {#if stats}
+    <DataSection title="Recommended Stats" id="recommended-stats">
+      <BuildStats {stats} />
+    </DataSection>
+  {/if}
+
+  {#if build?.bestEcho || build?.echoDetails}
+    <DataSection title="Echo Setup" id="echo-setup" level={1}>
+      {#snippet actions()}
+        {#if build?.echoDetails?.note}
+          <button class="raised small-btn" onclick={() => isNoteOpen = true}>ℹ Note</button>
         {/if}
-      </div>
+      {/snippet}
+      <BuildEcho {build} {echoes} {sonatas} />
+    </DataSection>
+  {/if}
 
-      <div class="col">
-        {#if build?.bestEcho || build?.echoDetails}
-          <div class="echo-header-row">
-            <BuildEcho {build} {echoes} {sonatas} onnote={() => isNoteOpen = true} />
-          </div>
+  {#if build?.bestWeapon || build?.weaponOptions || build?.weaponNote}
+    <DataSection title="Weapon" id="weapon" level={1}>
+      {#snippet actions()}
+        {#if build?.weaponNote}
+          <button class="raised small-btn" onclick={() => isWeaponNoteOpen = true}>ℹ Note</button>
         {/if}
-      </div>
-    </div>
+      {/snippet}
+      <BuildWeapon {build} {weapons} />
+    </DataSection>
+  {/if}
 
-    <div class="row">
-      <div class="col">
-        {#if build?.bestWeapon || build?.weaponOptions || build?.weaponNote}
-          <BuildWeapon {build} {weapons} onnote={() => isWeaponNoteOpen = true} />
+  {#if build?.talentPriority}
+    <DataSection title="Talent Priority" id="talent-priority" level={1}>
+      {#snippet actions()}
+        {#if build?.talentPriority?.note}
+          <button class="raised small-btn" onclick={() => isTalentNoteOpen = true}>ℹ Note</button>
         {/if}
-      </div>
+      {/snippet}
+      <BuildTalent {build} />
+    </DataSection>
+  {/if}
 
-      <div class="col">
-        <BuildTalent {build} onnote={() => isTalentNoteOpen = true} />
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col" style="grid-column: 1 / -1;">
-        <BuildRotation {build} />
-      </div>
-    </div>
+  {#if build?.rotations}
+    <DataSection title="Rotations" id="rotations" level={1}>
+      <BuildRotation {build} />
+    </DataSection>
   {/if}
 
   <BottomSheet bind:open={isNoteOpen} title="Echo Setup Note">
@@ -74,24 +84,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-5);
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--sp-5);
-    align-items: start;
-  }
-
-  @media (min-width: 768px) {
-    .row { grid-template-columns: 1fr 1fr; }
-  }
-
-  .col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-4);
-    min-width: 0;
   }
 
   .note-text {

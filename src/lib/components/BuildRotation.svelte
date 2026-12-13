@@ -26,7 +26,6 @@
 
 {#if build?.rotations}
   <div class="section">
-    <h3>Rotations</h3>
 
     <div class="rotation-list">
       {#each build.rotations as rot, rotIdx}
@@ -74,13 +73,14 @@
 {/if}
 
 <style>
-  .section h3 {
-    margin: 0 0 var(--sp-3) 0;
-    font-size: var(--fs-md);
-    color: var(--accent);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: var(--sp-2);
+  .section {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-width: 0;
   }
+
 
   .rotation-list {
     display: flex;
