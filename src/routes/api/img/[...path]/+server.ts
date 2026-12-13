@@ -43,7 +43,7 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }) => {
         'Cache-Control': 'public, max-age=604800, immutable',
         'X-Cache': 'HIT'
       });
-      return new Response(buf, { status: 200 });
+      return new Response(new Uint8Array(buf), { status: 200 });
     }
   } catch {
     
@@ -87,5 +87,5 @@ export const GET: RequestHandler = async ({ params, fetch, setHeaders }) => {
   }
 
   const buf = await task;
-  return new Response(buf, { status: 200 });
+  return new Response(new Uint8Array(buf), { status: 200 });
 };

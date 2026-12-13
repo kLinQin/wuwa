@@ -6,9 +6,8 @@
 </script>
 
 <div class="seq-list">
-  <div class="grid-2">
-    {#each sequences as s}
-      <SkillCard icon={s.icon} typeLabel={s.stage} name={s.name}>
+  {#each sequences as s}
+    <SkillCard icon={s.icon} typeLabel={s.stage} name={s.name} stage={String(s.stage)}>
         <ul class="effects">
           {#each s.effects || [] as eff}
             <li>
@@ -17,13 +16,12 @@
             </li>
           {/each}
         </ul>
-      </SkillCard>
-    {/each}
-  </div>
+    </SkillCard>
+  {/each}
 </div>
 
 <style>
-  .seq-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .seq-list { display: flex; flex-direction: column; gap: var(--sp-3); width: 100%; }
   .effects { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-sm); }
   .effects li { background: var(--bg-hover); padding: var(--sp-2); border-radius: var(--radius); line-height: 1.5; }
   .effects strong { display: block; margin-bottom: 2px; color: var(--text-body); }

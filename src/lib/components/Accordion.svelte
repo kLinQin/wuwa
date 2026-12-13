@@ -5,11 +5,13 @@
     title = '(untitled)',
     defaultOpen = false,
     image = '',
+    headingLevel = 2,
     children
   }: {
     title?: string;
     defaultOpen?: boolean;
     image?: string;
+    headingLevel?: 1 | 2 | 3;
     children?: Snippet;
   } = $props();
 
@@ -19,7 +21,13 @@
 
 <div class="surface accordion">
   <button class="accordion-head" onclick={() => open = !open} aria-expanded={open}>
-    <span class="accordion-title">{title}</span>
+    {#if headingLevel === 1}
+      <h1 class="accordion-title" id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'section'}>{title}</h1>
+    {:else if headingLevel === 2}
+      <h2 class="accordion-title" id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'section'}>{title}</h2>
+    {:else}
+      <h3 class="accordion-title" id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'section'}>{title}</h3>
+    {/if}
     <svg class="chevron" width="16" height="16"><use href={open ? '#chevron-up' : '#chevron-down'} /></svg>
   </button>
   {#if open}
@@ -58,7 +66,13 @@
     text-align: left;
   }
   .accordion-head:hover { background: var(--bg-hover); }
-  .accordion-title { font-weight: var(--fw-medium); }
+  .accordion-title {
+    font-weight: var(--fw-medium);
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
+  }
   .chevron {
     font-size: var(--fs-xs);
     color: var(--text-secondary);

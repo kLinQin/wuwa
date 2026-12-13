@@ -1,13 +1,10 @@
 <script lang="ts">
-  import Tabs from '#lib/components/Tabs.svelte';
-
   let { materials, map }: { materials: any; map?: Record<number, any> } = $props();
 
   function getMat(id: number) {
     return map?.[id] || { name: 'ID:' + id, tier: 0, image: '/icons/materials/placeholder.png' };
   }
 
-  
   const ascensionMats = $derived.by(() => {
     const counts: Record<number, number> = {};
     materials.ascension?.forEach((step: any) => {
@@ -26,7 +23,6 @@
     return Object.entries(counts).map(([id, amount]) => ({ id: Number(id), amount }));
   });
 
-  
   const totalMats = $derived.by(() => {
     const counts: Record<number, number> = {};
     ascensionMats.forEach((m: any) => counts[m.id] = (counts[m.id] || 0) + m.amount);
@@ -49,52 +45,49 @@
     }
   }
 
-  
-  let activeTab = $state('total');
-  const tabs = [
-    { id: 'total', label: 'Total' },
-    { id: 'ascension', label: 'Ascension' },
-    { id: 'skills', label: 'Skills' }
-  ];
-
-  
-  const displayedMats = $derived(
-    activeTab === 'total' ? totalMats :
-    activeTab === 'ascension' ? ascensionMats :
-    skillMats
-  );
+  const sections = $derived([
+    { id: 'materials-total', label: 'Total', mats: totalMats },
+    { id: 'materials-ascension', label: 'Ascension', mats: ascensionMats },
+    { id: 'materials-skills', label: 'Skills', mats: skillMats }
+  ]);
 </script>
 
 <div class="mat-list">
-  <div class="tabs-container">
-    <Tabs {tabs} {activeTab} onchange={(id) => activeTab = id} />
-  </div>
-
-  <div class="mat-grid">
-    {#each displayedMats as m (m.id)}
-      {@const mat = getMat(m.id)}
-      <div class="mat-card" title={mat.name}>
-        <div class="mat-img-box {getTierStyle(mat.tier)}">
-          <img src={mat.image} alt={mat.name} class="mat-img" />
-          <span class="mat-amount">{formatAmount(m.amount)}</span>
-        </div>
-        <span class="mat-name">{mat.name.replace(/_/g, ' ')}</span>
+  {#each sections as sec}
+    <div class="mat-section">
+      <h2 class="mat-section-title" id={sec.id}>{sec.label}</h2>
+      <div class="mat-grid">
+        {#each sec.mats as m (m.id)}
+          {@const mat = getMat(m.id)}
+          <div class="mat-card" title={mat.name}>
+            <div class="mat-img-box {getTierStyle(mat.tier)}">
+              <img src={mat.image} alt={mat.name} class="mat-img" />
+              <span class="mat-amount">{formatAmount(m.amount)}</span>
+            </div>
+            <span class="mat-name">{mat.name.replace(/_/g, ' ')}</span>
+          </div>
+        {/each}
       </div>
-    {/each}
-  </div>
-
-  {#if displayedMats.length === 0}
-    <p class="empty-text">No materials available for this section.</p>
-  {/if}
+      {#if sec.mats.length === 0}
+        <p class="empty-text">No materials available for this section.</p>
+      {/if}
+    </div>
+  {/each}
 </div>
 
 <style>
   .mat-list { width: 100%; display: flex; flex-direction: column; gap: var(--sp-4); }
 
-  .tabs-container {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--sp-2);
+  .mat-section { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+  .mat-section-title {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium, 500);
+    color: var(--text-body);
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
+    border-left: 3px solid var(--accent);
+    padding-left: var(--sp-2);
   }
 
   .mat-grid {
@@ -129,7 +122,6 @@
     border-color: var(--accent);
   }
 
-  
   .tier-5 { border-color: #f5c518 !important; background: rgba(245,197,24,0.1) !important; }
   .tier-4 { border-color: #a855f7 !important; background: rgba(168,85,247,0.1) !important; }
   .tier-3 { border-color: #3b82f6 !important; background: rgba(59,130,246,0.1) !important; }
@@ -154,7 +146,7 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    background: var(--bg-elev); 
+    background: var(--bg-elev);
     color: var(--text-body);
     font-size: var(--fs-sm);
     font-weight: var(--fw-bold);

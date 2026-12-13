@@ -5,12 +5,14 @@
     icon,
     typeLabel,
     name,
+    stage,
     actions,
     children
   }: {
     icon?: string;
     typeLabel: string;
     name: string;
+    stage?: string;
     actions?: Snippet;
     children?: Snippet;
   } = $props();
@@ -22,7 +24,7 @@
       <img src={icon} alt={name} class="icon" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.display = 'none')} />
     {/if}
     <div class="title">
-      <span class="type">{typeLabel}</span>
+      <h2 class="type" id={stage ? 'stage-' + stage.replace(/[^a-z0-9]+/g, '-') : typeLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'skill'}>{typeLabel}</h2>
       <span class="name">{name}</span>
     </div>
     {#if actions}<div class="actions">{@render actions()}</div>{/if}
@@ -71,6 +73,10 @@
     font-size: var(--fs-xs);
     color: var(--text-secondary);
     text-transform: uppercase;
+    font-weight: var(--fw-medium, 500);
+    margin: 0;
+    line-height: 1.4;
+    scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
   }
 
   .name {

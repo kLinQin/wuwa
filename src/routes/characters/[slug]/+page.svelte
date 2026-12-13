@@ -4,7 +4,7 @@
   import DataSection from '../../../lib/components/DataSection.svelte';
   import SkillList from '../../../lib/components/SkillList.svelte';
   import SequenceList from '../../../lib/components/SequenceList.svelte';
-  import Tabs from '../../../lib/components/Tabs.svelte';
+  import TocDropdown from '#lib/components/TocDropdown.svelte';
   import DetailHeader from '../../../lib/components/DetailHeader.svelte';
   import MaterialList from '../../../lib/components/MaterialList.svelte';
   import Slider from '../../../lib/components/Slider.svelte';
@@ -36,7 +36,7 @@
       const inputTexts = (m.inputs || []).map((x: any) => stripTags(x.html));
       const jobs: Promise<string>[] = [
         descText ? callTranslate(descText) : Promise.resolve(''),
-        ...inputTexts.map((t) => t ? callTranslate(t) : Promise.resolve(''))
+        ...inputTexts.map((t: string) => t ? callTranslate(t) : Promise.resolve(''))
       ];
       const results = await Promise.all(jobs);
       const translatedDesc = results[0];
@@ -66,20 +66,11 @@
   let props: PageProps = $props();
   const item = $derived(props.data.item);
   const sonatasMap = $derived(props.data.sonatasMap || {});
-  let activeTab = $state('overview');
   let charLevel = $state(90);
   const levelStats = $derived(item.levelStats || {});
   const statNames = $derived(Object.keys((levelStats[1] as any) || {}));
   const currentStats = $derived((levelStats as any)[charLevel] || {});
 
-  const tabList = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'sequences', label: 'Sequences' },
-    { id: 'stories', label: 'Stories' },
-    { id: 'words', label: 'Voice Lines' },
-    { id: 'goods', label: 'Items' }
-  ];
 
   const elementNames: Record<number, string> = { 1: 'Glacio', 2: 'Fusion', 3: 'Electro', 4: 'Aero', 5: 'Spectro', 6: 'Havoc' };
   const weaponNames: Record<number, string> = { 1: 'Broadblade', 2: 'Sword', 3: 'Pistol', 4: 'Gauntlet', 5: 'Rectifier' };
@@ -133,11 +124,10 @@
     ]}
   />
 
-  <Tabs tabs={tabList} activeTab={activeTab} onchange={(id) => activeTab = id} />
+  <TocDropdown selector=".detail-page" />
 
-  {#if activeTab === 'overview'}
     {#if item.intro}
-      <DataSection title="Introduction">
+      <DataSection title="Introduction" id="introduction">
         <p class="desc">{item.intro}</p>
       </DataSection>
     {/if}
@@ -145,7 +135,7 @@
     {#if item.levelStats}
       {@const lvStats = item.levelStats[charLevel] || {}}
       {@const statNames = Object.keys(item.levelStats[1] || {})}
-      <DataSection title="Base Stats">
+      <DataSection title="Base Stats" id="base-stats">
         <div style="margin-bottom: var(--sp-3);">
           <Slider label="Character Level" value={charLevel} min={1} max={90} onchange={(v) => charLevel = v} />
         </div>
@@ -158,7 +148,7 @@
     {/if}
 
     {#if item.mechanics}
-      <DataSection title="Basic Mechanics">
+      <DataSection title="Basic Mechanics" id="basic-mechanics">
         {#snippet actions()}
           <button
             class="raised"
@@ -206,55 +196,75 @@
     {/if}
 
     {#if item.materials}
-      <DataSection title="Ascension & Skill Materials">
+      <DataSection title="Ascension & Skill Materials" id="materials" level={1}>
         <MaterialList materials={item.materials} map={item.itemMap} />
       </DataSection>
+
     {/if}
-
-  {/if}
-
-  {#if activeTab === 'skills'}
-    <DataSection title="Skills">
+    <DataSection title="Skills" id="skills" level={1}>
       {#if item.skills}
         <SkillList skills={item.skills} charSlug={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')} />
       {/if}
     </DataSection>
-  {/if}
 
-  {#if activeTab === 'sequences'}
-    <DataSection title="Sequences">
+    <DataSection title="Sequences" id="sequences" level={1}>
       {#if item.sequences}
         <SequenceList sequences={item.sequences} skillsMap={skillsMap} charSlug={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')} />
       {/if}
     </DataSection>
-  {/if}
 
-  {#if activeTab === 'stories' || activeTab === 'words' || activeTab === 'goods'}
-    {@const entries =
-      activeTab === 'stories' ? (item.stories || [])
-      : activeTab === 'words' ? (item.words || [])
-      : (item.goods || [])
-    }
-    <DataSection title={activeTab === 'stories' ? 'Stories' : activeTab === 'words' ? 'Voice Lines' : 'Items'}>
-      <div class="lore-content">
-        {#if entries.length === 0}
-          <p class="desc">No entries.</p>
-        {:else}
-          {#each entries as entry}
+    {#if (item.stories || []).length}
+      <DataSection title="Stories" id="stories" level={1}>
+        <div class="lore-content">
+          {#each item.stories as entry}
+            <div class="lore-item surface">
+              <div class="lore-head">
+                {#if entry.pic}
+                  <img src={entry.pic} alt={entry.title || 'Story'} class="lore-img" />
+                {/if}
+                <h2 class="lore-title" id={entry.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'story'}>{entry.title}</h2>
+              </div>
+              <div class="lore-text">{entry.content}</div>
+            </div>
+          {/each}
+        </div>
+      </DataSection>
+    {/if}
+
+    {#if (item.words || []).length}
+      <DataSection title="Voice Lines" id="voice-lines" level={1}>
+        <div class="lore-content">
+          {#each item.words as entry}
             <Accordion title={entry.title || '(untitled)'} image={entry.pic || ''}>
               {entry.content}
             </Accordion>
           {/each}
-        {/if}
-      </div>
-    </DataSection>
-  {/if}
+        </div>
+      </DataSection>
+    {/if}
+
+    {#if (item.goods || []).length}
+      <DataSection title="Items" id="items" level={1}>
+        <div class="lore-content">
+          {#each item.goods as entry}
+            <div class="lore-item surface">
+              <div class="lore-head">
+                {#if entry.pic}
+                  <img src={entry.pic} alt={entry.title || 'Item'} class="lore-img" />
+                {/if}
+                <h2 class="lore-title" id={entry.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'item'}>{entry.title}</h2>
+              </div>
+              <div class="lore-text">{entry.content}</div>
+            </div>
+          {/each}
+        </div>
+      </DataSection>
+    {/if}
 </div>
 
 <style>
   .detail-page { position: relative; width: 100%; padding: var(--content-pad); display: flex; flex-direction: column; gap: var(--sp-5); }
   .desc { line-height: 1.6; color: var(--text-body); }
-  .kit-content { min-height: 400px; }
 
   .mech { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); align-items: start; }
   .mech-left { display: flex; justify-content: center; }
@@ -273,5 +283,10 @@
   .mech-list :global(img) { display: inline-block; vertical-align: middle; height: 20px; }
 
   .lore-content { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .lore-item { padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); }
+  .lore-head { display: flex; align-items: center; gap: var(--sp-2); border-bottom: 1px solid var(--border); padding-bottom: var(--sp-2); }
+  .lore-img { width: 40px; height: 40px; object-fit: contain; background: var(--bg-elev); border-radius: var(--radius); padding: 2px; border: 1px solid var(--border); }
+  .lore-title { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-medium); color: var(--accent); scroll-margin-top: calc(var(--nav-h, 56px) + 16px); }
+  .lore-text { white-space: pre-line; line-height: 1.6; font-size: var(--fs-sm); color: var(--text-body); }
 
 </style>

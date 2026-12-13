@@ -36,7 +36,6 @@
 </script>
 
 <div class="skill-list">
-  <div class="grid-2">
     {#each orderedKeys as key}
       {#if skills[key]}
         {@const lv = getLevel(key)}
@@ -88,7 +87,6 @@
         </SkillCard>
       {/each}
     {/if}
-  </div>
 </div>
 
 <style>

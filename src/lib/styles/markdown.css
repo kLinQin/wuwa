@@ -79,3 +79,20 @@
 .md-skill-btn:hover {
   color: var(--accent-hover);
 }
+
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
+  line-height: 1.3;
+  color: var(--text);
+  margin: 1.2em 0 0.5em;
+}
+.md h1 { font-size: 1.75em; }
+.md h2 { font-size: 1.4em; }
+.md h3 { font-size: 1.15em; }
+.md h4, .md h5, .md h6 { font-size: 1em; }
+.md h1:first-child { margin-top: 0; }
