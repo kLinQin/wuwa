@@ -56,7 +56,7 @@
 </div>
 
 <style>
-  .page { padding: 0 var(--content-pad) var(--content-pad); display: flex; flex-direction: column; gap: var(--sp-5); max-width: var(--max-content); margin: 0 auto; }
+  .page { padding: 0 var(--content-pad) var(--content-pad); display: flex; flex-direction: column; gap: var(--sp-5); max-width: none; margin: 0 auto; }
   .group { display: flex; flex-direction: column; gap: var(--sp-3); scroll-margin-top: calc(var(--nav-h) + 60px); }
   h2 { font-size: var(--fs-lg); color: var(--accent); margin: 0; }
   .story-list { display: flex; flex-direction: column; gap: var(--sp-2); }

@@ -187,7 +187,6 @@
     position: relative;
   }
 
-  .v-bar-group.dim { opacity: 0.35; }
   .v-bar-group.highlight { opacity: 1; }
 
   .v-value {

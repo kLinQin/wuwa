@@ -2,8 +2,7 @@
   import Icons from '#lib/components/Icons.svelte';
   import '../app.css';
   
-  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
-  import FontToggle from '#lib/components/FontToggle.svelte';
+  import SettingsToggle from '#lib/components/SettingsToggle.svelte';
   import { page } from '$app/state';
   import type { LayoutProps } from './$types';
 
@@ -73,8 +72,7 @@
   </div>
 
   <div class="menu">
-    <FontToggle />
-    <ThemeToggle />
+    <SettingsToggle />
     <button class="raised icon mobile-only" aria-label="Menu" aria-pressed={open} onclick={() => (open = !open)}>
       <svg width="24" height="24" fill="currentColor" style="display: block;">
         <use href={open ? '#close' : '#menu'} />
@@ -179,7 +177,7 @@
     padding-bottom: calc(var(--nav-h) + var(--content-pad) + env(safe-area-inset-bottom)); 
   }
   main::-webkit-scrollbar { display: none; }
-  .content { max-width: var(--max-content); margin: 0 auto; }
+  .content { max-width: none; margin: 0 auto; }
 
   
   .mobile-menu {
@@ -218,23 +216,47 @@
   }
 
   
-  @media (min-width: 832px) {
-    .nav-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-    }
+    @media (min-width: 832px) {
     nav {
       top: 0;
-      bottom: unset;
+      bottom: 0;
+      left: 0;
+      right: unset;
+      width: var(--nav-w, 240px);
+      height: 100dvh;
       border-top: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: none;
+      border-right: 1px solid var(--border);
     }
-    .links { display: flex; }
+    .nav-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      height: 100%;
+      gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-3);
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+      height: auto;
+      align-items: stretch;
+    }
+    .links a {
+      padding: var(--sp-2) var(--sp-3);
+      box-shadow: none;
+    }
+    .links a:hover { background: var(--bg-hover); box-shadow: none; }
+    .links a[aria-current="page"] { background: var(--bg-hover); color: var(--accent); box-shadow: none; }
+    .menu { margin-top: auto; }
     .mobile-only { display: none; }
     .mobile-menu { display: none; }
     main {
-      height: calc(100dvh - var(--nav-h));
-      margin: var(--nav-h) auto 0;
+      height: 100dvh;
+      max-width: none;
+      margin: 0 auto 0 var(--nav-w, 240px);
       padding-top: var(--content-pad);
       padding-bottom: var(--content-pad);
     }

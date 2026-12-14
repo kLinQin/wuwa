@@ -63,7 +63,7 @@
 
 <style>
   .about-page {
-    max-width: 800px;
+    max-width: none;
     margin: 0 auto;
     padding: var(--content-pad);
     display: flex;

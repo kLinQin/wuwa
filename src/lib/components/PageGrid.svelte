@@ -88,7 +88,7 @@
   .page-container {
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - var(--nav-h));
+    height: 100dvh;
   }
   @media (max-width: 831px) {
     .page-container { height: 100dvh; }

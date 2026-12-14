@@ -19,7 +19,7 @@
   let sheetOpen = $state(false);
   let activeSkill = $state<{ name: string; info: SkillInfo } | null>(null);
 
-  function onClick(e: MouseEvent) {
+  function onClick(e: Event) {
     if (!skillsMap) return;
     const btn = (e.target as HTMLElement)?.closest('[data-skill]') as HTMLElement | null;
     if (!btn) return;
@@ -32,7 +32,7 @@
   }
 </script>
 
-<div class="md {cls}" onclick={onClick}>{@html html}</div>
+<div class="md {cls}" onclick={onClick} role="button" tabindex="0" onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(e); } }}>{@html html}</div>
 
 <BottomSheet bind:open={sheetOpen} title={activeSkill?.name || ''}>
   {#if activeSkill}

@@ -14,21 +14,24 @@
     basic: 'na', skill: 'rs', liberation: 'rl', forte: 'fc', intro: 'intro', outro: 'outro'
   };
 
-  const skillMap: Record<string, { type: string; name: string; description: string }> = {};
-  for (const k of Object.keys(skills || {})) {
-    if (k === 'inherent') continue;
-    const sk = (skills as any)[k];
-    if (sk?.name) {
-      const desc = (sk.effects || []).map((e: any) => e.description).filter(Boolean).join('\n');
-      skillMap[sk.name] = { type: labels[k] || k, name: sk.name, description: desc };
+  const skillMap = $derived.by<Record<string, { type: string; name: string; description: string }>>(() => {
+    const map: Record<string, { type: string; name: string; description: string }> = {};
+    for (const k of Object.keys(skills || {})) {
+      if (k === 'inherent') continue;
+      const sk = (skills as any)[k];
+      if (sk?.name) {
+        const desc = (sk.effects || []).map((e: any) => e.description).filter(Boolean).join('\n');
+        map[sk.name] = { type: labels[k] || k, name: sk.name, description: desc };
+      }
     }
-  }
-  for (const inh of ((skills as any).inherent || [])) {
-    if (inh?.name) {
-      const desc = (inh.effects || []).map((e: any) => e.description).filter(Boolean).join('\n');
-      skillMap[inh.name] = { type: 'Inherent Skill', name: inh.name, description: desc };
+    for (const inh of ((skills as any).inherent || [])) {
+      if (inh?.name) {
+        const desc = (inh.effects || []).map((e: any) => e.description).filter(Boolean).join('\n');
+        map[inh.name] = { type: 'Inherent Skill', name: inh.name, description: desc };
+      }
     }
-  }
+    return map;
+  });
 
   const levels: Record<string, number> = $state({});
   function getLevel(key: string) { return levels[key] ?? 10; }
