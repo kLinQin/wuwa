@@ -10,6 +10,7 @@
 
   --nav-h: 48px;
   --sidebar-w: 0;
+  --nav-w: 272px;
   --content-pad: var(--sp-4);
   --max-content: 1600px;
 }
