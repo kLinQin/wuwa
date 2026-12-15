@@ -67,12 +67,12 @@
     {#each nav as n}
       {#if n.href === '/characters'}
         <div class="nav-group">
-          <div class="nav-group-head">
+                  <div class="nav-group-head">
             <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
               {n.label}
             </a>
             <button class="caret-btn" class:open={charsOpen} type="button" aria-label="Toggle characters" aria-expanded={charsOpen} onclick={() => (charsOpen = !charsOpen)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
           {#if charsOpen}
@@ -85,12 +85,12 @@
         </div>
       {:else if n.href === '/builds'}
         <div class="nav-group">
-          <div class="nav-group-head">
+                  <div class="nav-group-head">
             <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
               {n.label}
             </a>
             <button class="caret-btn" class:open={buildsOpen} type="button" aria-label="Toggle builds" aria-expanded={buildsOpen} onclick={() => (buildsOpen = !buildsOpen)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
           {#if buildsOpen}
@@ -103,12 +103,12 @@
         </div>
       {:else if n.href === '/weapons'}
         <div class="nav-group">
-          <div class="nav-group-head">
+                  <div class="nav-group-head">
             <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
               {n.label}
             </a>
             <button class="caret-btn" class:open={weaponsOpen} type="button" aria-label="Toggle weapons" aria-expanded={weaponsOpen} onclick={() => (weaponsOpen = !weaponsOpen)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
           {#if weaponsOpen}
@@ -121,12 +121,12 @@
         </div>
       {:else if n.href === '/echoes'}
         <div class="nav-group">
-          <div class="nav-group-head">
+                  <div class="nav-group-head">
             <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
               {n.label}
             </a>
             <button class="caret-btn" class:open={echoesOpen} type="button" aria-label="Toggle echoes" aria-expanded={echoesOpen} onclick={() => (echoesOpen = !echoesOpen)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
           {#if echoesOpen}
@@ -139,12 +139,12 @@
         </div>
       {:else if n.href === '/sonatas'}
         <div class="nav-group">
-          <div class="nav-group-head">
+                  <div class="nav-group-head">
             <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
               {n.label}
             </a>
             <button class="caret-btn" class:open={sonatasOpen} type="button" aria-label="Toggle sonatas" aria-expanded={sonatasOpen} onclick={() => (sonatasOpen = !sonatasOpen)}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
           {#if sonatasOpen}
@@ -341,8 +341,7 @@
       line-height: 24px;
       color: var(--text-secondary);
       padding: 6px 16px;
-      border-left: 1px solid var(--border);
-      border-radius: 0 4px 4px 0;
+      border-left: none;
     }
     .links a:hover {
       background: transparent;
@@ -352,8 +351,8 @@
       background: transparent;
       color: var(--accent);
       font-weight: 500;
-      border-left: 2px solid var(--accent);
-      padding-left: 15px;
+      border-left: none;
+      padding-left: 16px;
     }
   }
 
@@ -385,27 +384,33 @@
   }
 
   .nav-group { display: flex; flex-direction: column; }
-  .nav-group-head { display: flex; align-items: center; }
-  .nav-group-head a { flex: 1; }
+  .nav-group-head { display: flex; align-items: center; gap: 2px; }
+  .nav-group-head a { flex: 1; min-width: 0; }
   .caret-btn {
     display: flex; align-items: center; justify-content: center;
-    width: 28px; height: 28px; padding: 0;
+    width: 32px; height: 32px; padding: 0;
     background: none; border: none; cursor: pointer;
-    color: var(--text-secondary);
+    color: var(--text-faded);
+    flex-shrink: 0;
   }
   .caret-btn:hover { color: var(--accent); }
   .caret-btn svg { transition: transform 0.15s; }
-  .caret-btn.open svg { transform: rotate(180deg); }
+  .caret-btn.open svg { transform: rotate(90deg); }
   .nav-sublist {
-    list-style: none; margin: 0; padding: 0 0 0 16px;
-    border-left: 1px solid var(--border);
-    display: flex; flex-direction: column;
+    list-style: none; margin: 0; padding: 0 0 0 37px;
+    position: relative; display: flex; flex-direction: column;
+  }
+  .nav-sublist::before {
+    content: ""; position: absolute;
+    left: 21px; top: 0; bottom: 0; width: 1px;
+    background: var(--border);
   }
   .nav-sublist a {
-    display: block; padding: 4px 12px;
+    display: block; padding: 4px 8px;
     font-size: 13px; line-height: 20px;
     color: var(--text-secondary); text-decoration: none;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-left: none;
   }
   .nav-sublist a:hover { color: var(--accent); }
   .nav-sublist a[aria-current="page"] { color: var(--accent); font-weight: 500; }
