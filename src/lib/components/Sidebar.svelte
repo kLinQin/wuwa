@@ -3,7 +3,7 @@
   import BottomSheet from '#lib/components/BottomSheet.svelte';
   import { page } from '$app/state';
 
-  const nav = [
+  const nav: { href: string; label: string }[] = [
     { href: '/', label: 'Home' },
     { href: '/characters', label: 'Characters' },
     { href: '/builds', label: 'Builds' },
@@ -16,6 +16,10 @@
   ];
 
   let { characters = [], builds = [], weapons = [], echoes = [], sonatas = [] }: { characters?: any[]; builds?: any[]; weapons?: any[]; echoes?: any[]; sonatas?: any[] } = $props();
+
+  function isActive(href: string) {
+    return page.url.pathname === href || (href !== '/' && page.url.pathname.startsWith(href));
+  }
 
   let open = $state(false);
   const pageLabel = $derived((() => {
@@ -62,7 +66,7 @@
     {#each nav as n, i}
       {#if n.href === '/characters'}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -73,7 +77,7 @@
         </ul>
       {:else if n.href === '/builds'}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -84,7 +88,7 @@
         </ul>
       {:else if n.href === '/weapons'}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -95,7 +99,7 @@
         </ul>
       {:else if n.href === '/echoes'}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -106,7 +110,7 @@
         </ul>
       {:else if n.href === '/sonatas'}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -117,7 +121,7 @@
         </ul>
       {:else}
         <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
           {n.label}
         </a>
         </div>
@@ -145,8 +149,8 @@
   <div class="mobile-menu">
     {#each nav as n, i}
       {#if n.href === '/characters'}
-        <div class="mobile-nav-head" style="--index: {i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -156,8 +160,8 @@
           {/each}
         </ul>
       {:else if n.href === '/builds'}
-        <div class="mobile-nav-head" style="--index: {i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -167,8 +171,8 @@
           {/each}
         </ul>
       {:else if n.href === '/weapons'}
-        <div class="mobile-nav-head" style="--index: {i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -178,8 +182,8 @@
           {/each}
         </ul>
       {:else if n.href === '/echoes'}
-        <div class="mobile-nav-head" style="--index: {i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -189,8 +193,8 @@
           {/each}
         </ul>
       {:else if n.href === '/sonatas'}
-        <div class="mobile-nav-head" style="--index: {i}">
-          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={isActive(n.href) ? 'page' : null}>
             {n.label}
           </a>
         </div>
@@ -200,7 +204,7 @@
           {/each}
         </ul>
       {:else}
-        <div class="mobile-nav-head" style="--index: {i}">
+        <div class="mobile-nav-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
           <a href={n.href} aria-current={page.url.pathname === n.href ? 'page' : null}>
             {n.label}
           </a>
@@ -286,8 +290,8 @@
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    padding: 0 var(--sp-2) var(--sp-2);
-    max-height: 60vh;
+    padding: 0 var(--sp-2) 0;
+    max-height: 75vh;
     overflow-y: auto;
   }
   .mobile-menu a {
@@ -417,16 +421,6 @@
     height: var(--group-head-h);
   }
   .nav-group-head a { flex: 1; min-width: 0; }
-  .caret-btn {
-    display: flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; padding: 0;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-faded);
-    flex-shrink: 0;
-  }
-  .caret-btn:hover { color: var(--accent); }
-  .caret-btn svg { transition: transform 0.15s; }
-  .caret-btn.open svg { transform: rotate(90deg); }
   .nav-sublist {
     list-style: none; margin: 0; padding: 0 0 0 37px;
     position: relative; display: flex; flex-direction: column;
@@ -455,6 +449,7 @@
     align-items: center;
     position: sticky;
     top: calc(var(--index, 0) * var(--mobile-head-h));
+    bottom: calc(var(--reverse-index, 0) * var(--mobile-head-h));
     z-index: calc(var(--index, 1) + 1);
     background: var(--bg-elev);
     height: var(--mobile-head-h);
@@ -478,6 +473,15 @@
     padding: 0 0 0 20px;
     position: relative;
     z-index: 0;
+  }
+  .mobile-nav-sublist::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
   }
   .mobile-nav-sublist a {
     display: block;

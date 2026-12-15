@@ -1,7 +1,7 @@
 <script lang="ts">
   type TocItem = { level: number; id: string; label: string };
   type TreeNode = { item: TocItem; children: TreeNode[] };
-  type Row = { item: TocItem; depth: number; children: number; open: boolean };
+  type Row = { item: TocItem; depth: number; children: number; index: number; reverse: number };
 
   let {
     selector = '.md'
@@ -9,7 +9,6 @@
 
   let open = $state(false);
   let tree = $state<TreeNode[]>([]);
-  let collapsed = $state<string[]>([]);
   let root: HTMLElement;
   let dropdown = $state<HTMLElement | null>(null);
   let savedScroll = 0;
@@ -35,17 +34,19 @@
     tree = roots;
   }
 
-  function flatten(nodes: TreeNode[], depth = 0): Row[] {
+  function flatten(nodes: TreeNode[], depth = 0, headerIdx = { v: 0 }, total = 0): Row[] {
     return nodes.flatMap((n) => {
       const kids = n.children;
-      const isOpen = !collapsed.includes(n.item.id);
-      const row: Row = { item: n.item, depth, children: kids.length, open: isOpen };
-      return isOpen ? [row, ...flatten(kids, depth + 1)] : [row];
+      const isHeader = depth === 0;
+      let index = 0;
+      let reverse = 0;
+      if (isHeader) {
+        index = headerIdx.v++;
+        reverse = total - 1 - index;
+      }
+      const row: Row = { item: n.item, depth, children: kids.length, index, reverse };
+      return [row, ...flatten(kids, depth + 1, headerIdx, total)];
     });
-  }
-
-  function toggleNode(id: string) {
-    collapsed = collapsed.includes(id) ? collapsed.filter((x) => x !== id) : [...collapsed, id];
   }
 
   function onTreeWheel(e: WheelEvent) {
@@ -137,43 +138,27 @@
         {:else}
           <div class="toc-tree-wrap" onwheel={onTreeWheel}>
             <div class="toc-tree">
-              {#each flatten(tree) as row, i (row.item.id + '-' + i)}
+              {#each flatten(tree, 0, { v: 0 }, tree.length) as row, i (row.item.id + '-' + i)}
                 {#if row.children}
                   <div
                     class="toc-row toc-folder"
-                    class:toc-folder-open={row.open}
+                    class:toc-head={row.depth === 0}
                     class:toc-guide={row.depth > 0}
                     class:toc-selected={row.item.id === selected}
-                    style="--d:{row.depth}"
+                    style="--d:{row.depth}; --i:{row.index}; --rev:{row.reverse}"
                     role="treeitem"
                     aria-selected={row.item.id === selected}
                   >
                     <a href={'#' + row.item.id} class="toc-anchorlink" onclick={onClick}>{row.item.label}</a>
-                    <button
-                      type="button"
-                      class="toc-foldbtn"
-                      aria-expanded={row.open}
-                      aria-label="Toggle section"
-                      onclick={(e: MouseEvent) => { e.stopPropagation(); toggleNode(row.item.id); }}
-                    >
-                      {#if row.open}
-                        <svg class="toc-fold" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      {:else}
-                        <svg class="toc-fold" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
-                      {/if}
-                    </button>
                   </div>
                 {:else}
                   <a
                     href={'#' + row.item.id}
                     class="toc-row toc-leaf"
+                    class:toc-head={row.depth === 0}
                     class:toc-guide={row.depth > 0}
                     class:toc-selected={row.item.id === selected}
-                    style="--d:{row.depth}"
+                    style="--d:{row.depth}; --i:{row.index}; --rev:{row.reverse}"
                     role="treeitem"
                     aria-selected={row.item.id === selected}
                     onclick={onClick}
@@ -267,7 +252,8 @@
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 6px;
+    padding: 0 6px;
+    --toc-head-h: 32px;
   }
   .toc-tree {
     display: flex;
@@ -297,6 +283,17 @@
     background: var(--border);
   }
   .toc-row:hover { background: var(--bg-hover); }
+  .toc-head {
+    position: sticky;
+    top: calc(var(--i, 0) * var(--toc-head-h));
+    bottom: calc(var(--rev, 0) * var(--toc-head-h));
+    z-index: calc(var(--i, 1) + 1);
+    height: var(--toc-head-h);
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--bg-elev);
+    isolation: isolate;
+  }
   .toc-anchorlink {
     flex: 1;
     display: block;
@@ -312,23 +309,6 @@
   }
   .toc-anchorlink:hover { color: var(--accent); }
   .toc-row.toc-selected > .toc-anchorlink { color: var(--accent); }
-  .toc-foldbtn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    border: 0;
-    padding: 0;
-    background: none;
-    color: var(--text-secondary);
-    cursor: pointer;
-    border-radius: 2px;
-  }
-  .toc-foldbtn:hover { background: var(--bg-hover); color: var(--accent); }
-  .toc-fold { transition: transform 0.15s; }
-  .toc-foldbtn[aria-expanded="true"] { color: var(--accent); background: var(--bg-hover); }
   .toc-leaf {
     display: block;
     padding-top: 4px;
