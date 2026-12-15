@@ -143,10 +143,69 @@
 
 {#if open}
   <div class="mobile-menu">
-    {#each nav as n}
-      <a href={n.href} aria-current={page.url.pathname === n.href ? 'page' : null}>
-        {n.label}
-      </a>
+    {#each nav as n, i}
+      {#if n.href === '/characters'}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+        <ul class="mobile-nav-sublist">
+          {#each characters as c}
+            <li><a href={'/characters/' + (c.slug || c.id)} aria-current={page.url.pathname === '/characters/' + (c.slug || c.id) ? 'page' : null}>{c.name}</a></li>
+          {/each}
+        </ul>
+      {:else if n.href === '/builds'}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+        <ul class="mobile-nav-sublist">
+          {#each builds as b}
+            <li><a href={'/builds/' + (b.slug || b.id)} aria-current={page.url.pathname === '/builds/' + (b.slug || b.id) ? 'page' : null}>{b.name}</a></li>
+          {/each}
+        </ul>
+      {:else if n.href === '/weapons'}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+        <ul class="mobile-nav-sublist">
+          {#each weapons as w}
+            <li><a href={'/weapons/' + (w.slug || w.id)} aria-current={page.url.pathname === '/weapons/' + (w.slug || w.id) ? 'page' : null}>{w.name}</a></li>
+          {/each}
+        </ul>
+      {:else if n.href === '/echoes'}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+        <ul class="mobile-nav-sublist">
+          {#each echoes as e}
+            <li><a href={'/echoes/' + (e.slug || e.id)} aria-current={page.url.pathname === '/echoes/' + (e.slug || e.id) ? 'page' : null}>{e.name}</a></li>
+          {/each}
+        </ul>
+      {:else if n.href === '/sonatas'}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+        <ul class="mobile-nav-sublist">
+          {#each sonatas as s}
+            <li><a href={'/sonatas/' + (s.slug || s.id)} aria-current={page.url.pathname === '/sonatas/' + (s.slug || s.id) ? 'page' : null}>{s.name}</a></li>
+          {/each}
+        </ul>
+      {:else}
+        <div class="mobile-nav-head" style="--index: {i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href ? 'page' : null}>
+            {n.label}
+          </a>
+        </div>
+      {/if}
     {/each}
   </div>
 {/if}
@@ -227,7 +286,7 @@
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    padding: var(--sp-2);
+    padding: 0 var(--sp-2) var(--sp-2);
     max-height: 60vh;
     overflow-y: auto;
   }
@@ -389,4 +448,44 @@
   @media (min-width: 832px) {
     .links { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   }
+
+  .mobile-menu { --mobile-head-h: 44px; }
+  .mobile-nav-head {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: calc(var(--index, 0) * var(--mobile-head-h));
+    z-index: calc(var(--index, 1) + 1);
+    background: var(--bg-elev);
+    height: var(--mobile-head-h);
+    isolation: isolate;
+  }
+  .mobile-nav-head a {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    padding: var(--sp-3);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--fs-md);
+  }
+  .mobile-nav-head a:hover { background: var(--bg-hover); }
+  .mobile-nav-head a[aria-current="page"] { color: var(--accent); }
+  .mobile-nav-sublist {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 20px;
+    position: relative;
+    z-index: 0;
+  }
+  .mobile-nav-sublist a {
+    display: block;
+    padding: var(--sp-2) var(--sp-3);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: var(--fs-sm);
+  }
+  .mobile-nav-sublist a:hover { color: var(--accent); background: var(--bg-hover); }
+  .mobile-nav-sublist a[aria-current="page"] { color: var(--accent); }
 </style>
