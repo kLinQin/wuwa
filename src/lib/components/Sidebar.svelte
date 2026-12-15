@@ -17,11 +17,6 @@
 
   let { characters = [], builds = [], weapons = [], echoes = [], sonatas = [] }: { characters?: any[]; builds?: any[]; weapons?: any[]; echoes?: any[]; sonatas?: any[] } = $props();
 
-  let charsOpen = $state(true);
-  let buildsOpen = $state(true);
-  let weaponsOpen = $state(true);
-  let echoesOpen = $state(true);
-  let sonatasOpen = $state(true);
   let open = $state(false);
   const pageLabel = $derived((() => {
     const p = page.url.pathname;
@@ -63,102 +58,69 @@
     </div>
   </a>
 
-  <div class="desktop links">
-    {#each nav as n}
+    <div class="desktop links">
+    {#each nav as n, i}
       {#if n.href === '/characters'}
-        <div class="nav-group">
-                  <div class="nav-group-head">
-            <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
-              {n.label}
-            </a>
-            <button class="caret-btn" class:open={charsOpen} type="button" aria-label="Toggle characters" aria-expanded={charsOpen} onclick={() => (charsOpen = !charsOpen)}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          {#if charsOpen}
-            <ul class="nav-sublist">
-              {#each characters as c}
-                <li><a href={'/characters/' + (c.slug || c.id)} aria-current={page.url.pathname === '/characters/' + (c.slug || c.id) ? 'page' : null}>{c.name}</a></li>
-              {/each}
-            </ul>
-          {/if}
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
         </div>
+        <ul class="nav-sublist">
+          {#each characters as c}
+            <li><a href={'/characters/' + (c.slug || c.id)} aria-current={page.url.pathname === '/characters/' + (c.slug || c.id) ? 'page' : null}>{c.name}</a></li>
+          {/each}
+        </ul>
       {:else if n.href === '/builds'}
-        <div class="nav-group">
-                  <div class="nav-group-head">
-            <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
-              {n.label}
-            </a>
-            <button class="caret-btn" class:open={buildsOpen} type="button" aria-label="Toggle builds" aria-expanded={buildsOpen} onclick={() => (buildsOpen = !buildsOpen)}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          {#if buildsOpen}
-            <ul class="nav-sublist">
-              {#each builds as b}
-                <li><a href={'/builds/' + (b.slug || b.id)} aria-current={page.url.pathname === '/builds/' + (b.slug || b.id) ? 'page' : null}>{b.name}</a></li>
-              {/each}
-            </ul>
-          {/if}
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
         </div>
+        <ul class="nav-sublist">
+          {#each builds as b}
+            <li><a href={'/builds/' + (b.slug || b.id)} aria-current={page.url.pathname === '/builds/' + (b.slug || b.id) ? 'page' : null}>{b.name}</a></li>
+          {/each}
+        </ul>
       {:else if n.href === '/weapons'}
-        <div class="nav-group">
-                  <div class="nav-group-head">
-            <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
-              {n.label}
-            </a>
-            <button class="caret-btn" class:open={weaponsOpen} type="button" aria-label="Toggle weapons" aria-expanded={weaponsOpen} onclick={() => (weaponsOpen = !weaponsOpen)}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          {#if weaponsOpen}
-            <ul class="nav-sublist">
-              {#each weapons as w}
-                <li><a href={'/weapons/' + (w.slug || w.id)} aria-current={page.url.pathname === '/weapons/' + (w.slug || w.id) ? 'page' : null}>{w.name}</a></li>
-              {/each}
-            </ul>
-          {/if}
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
         </div>
+        <ul class="nav-sublist">
+          {#each weapons as w}
+            <li><a href={'/weapons/' + (w.slug || w.id)} aria-current={page.url.pathname === '/weapons/' + (w.slug || w.id) ? 'page' : null}>{w.name}</a></li>
+          {/each}
+        </ul>
       {:else if n.href === '/echoes'}
-        <div class="nav-group">
-                  <div class="nav-group-head">
-            <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
-              {n.label}
-            </a>
-            <button class="caret-btn" class:open={echoesOpen} type="button" aria-label="Toggle echoes" aria-expanded={echoesOpen} onclick={() => (echoesOpen = !echoesOpen)}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          {#if echoesOpen}
-            <ul class="nav-sublist">
-              {#each echoes as e}
-                <li><a href={'/echoes/' + (e.slug || e.id)} aria-current={page.url.pathname === '/echoes/' + (e.slug || e.id) ? 'page' : null}>{e.name}</a></li>
-              {/each}
-            </ul>
-          {/if}
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
         </div>
+        <ul class="nav-sublist">
+          {#each echoes as e}
+            <li><a href={'/echoes/' + (e.slug || e.id)} aria-current={page.url.pathname === '/echoes/' + (e.slug || e.id) ? 'page' : null}>{e.name}</a></li>
+          {/each}
+        </ul>
       {:else if n.href === '/sonatas'}
-        <div class="nav-group">
-                  <div class="nav-group-head">
-            <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
-              {n.label}
-            </a>
-            <button class="caret-btn" class:open={sonatasOpen} type="button" aria-label="Toggle sonatas" aria-expanded={sonatasOpen} onclick={() => (sonatasOpen = !sonatasOpen)}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          {#if sonatasOpen}
-            <ul class="nav-sublist">
-              {#each sonatas as s}
-                <li><a href={'/sonatas/' + (s.slug || s.id)} aria-current={page.url.pathname === '/sonatas/' + (s.slug || s.id) ? 'page' : null}>{s.name}</a></li>
-              {/each}
-            </ul>
-          {/if}
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+            {n.label}
+          </a>
         </div>
+        <ul class="nav-sublist">
+          {#each sonatas as s}
+            <li><a href={'/sonatas/' + (s.slug || s.id)} aria-current={page.url.pathname === '/sonatas/' + (s.slug || s.id) ? 'page' : null}>{s.name}</a></li>
+          {/each}
+        </ul>
       {:else}
-        <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
+        <div class="nav-group-head" style="--index: {i}; --reverse-index: {nav.length - 1 - i}">
+          <a href={n.href} aria-current={page.url.pathname === n.href || (n.href !== '/' && page.url.pathname.startsWith(n.href)) ? 'page' : null}>
           {n.label}
         </a>
+        </div>
       {/if}
     {/each}
   </div>
@@ -383,8 +345,18 @@
     .settings-btn span { display: none; }
   }
 
-  .nav-group { display: flex; flex-direction: column; }
-  .nav-group-head { display: flex; align-items: center; gap: 2px; }
+  .links { --group-head-h: 36px; }
+  .nav-group-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    position: sticky;
+    top: calc(var(--index, 0) * var(--group-head-h));
+    bottom: calc(var(--reverse-index, 0) * var(--group-head-h));
+    z-index: calc(var(--index, 1) + 1);
+    background: var(--bg-elev);
+    height: var(--group-head-h);
+  }
   .nav-group-head a { flex: 1; min-width: 0; }
   .caret-btn {
     display: flex; align-items: center; justify-content: center;
